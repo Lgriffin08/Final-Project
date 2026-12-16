@@ -7,7 +7,7 @@ user-invocable: false
 
 Follow HIG *principles* (clarity, deference to content, depth) without copying Apple's assets.
 
-- **Navigation:** a bottom tab bar with 3 tabs: Rhymes, Notebook, Roulette. The Console is reached from Settings, not a tab. Up to 2 levels of hierarchy. Use sheets for transient tasks (theme picker, word details, export).
+- **Navigation:** a bottom tab bar with 4 tabs: Find, Count, Notebook, Roulette (single-word labels). The Console is a separate password-gated page reached from About, not a tab. Up to 2 levels of hierarchy. Use sheets for transient tasks (theme picker, word details, export).
 - **Layout:** respect safe areas. Put primary actions within thumb reach. Size content for **Dynamic Type**: rem units, no fixed heights on text.
 - **States for every screen:** empty (a helpful prompt plus an example word), loading (skeleton rows, no spinner wall), results, error (plain words plus a retry), offline (what still works).
 - **Feedback:** immediate visual response on tap, an "Added to line" confirmation, and Undo for destructive actions (deleting a song).

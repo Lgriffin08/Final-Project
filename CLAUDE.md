@@ -71,9 +71,12 @@ agents that share each one.
 ### Starting the team
 
 - Run the orchestrator as the main agent: `claude --agent orchestrator`.
-- Or, in a normal session, ask Claude to "use the orchestrator agent to …".
-  Subagents can spawn their own subagents up to three levels deep by
-  default.
+- When the orchestrator ran as a subagent of a normal session (tested
+  2026-12-16), it did not get the `Agent` tool and couldn't start experts.
+  In a normal session, the session itself starts the experts wave by wave
+  from `docs/backlog.md`, acting as the orchestrator.
+- Every agent reads its `knowledge/<agent-name>/` folder before answering
+  (see the "Before you answer" section in each agent file).
 
 ## Ground rules for every agent
 
