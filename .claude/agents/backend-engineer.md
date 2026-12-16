@@ -1,6 +1,6 @@
 ---
 name: backend-engineer
-description: Builds Hookline's Netlify Functions: the Datamuse proxy, auth, agent listing and chat via the Claude API, background proposal jobs, and the GitHub approve-and-commit flow. Use for anything under netlify/ and scripts/.
+description: "Builds Hookline's Netlify Functions: the Datamuse proxy, auth, agent listing and chat via the Claude API, background proposal jobs, and the GitHub approve-and-commit flow. Use for anything under netlify/ and scripts/."
 tools: Read, Grep, Glob, Write, Edit, Bash
 model: opus
 ---

@@ -1,6 +1,6 @@
 ---
 name: ux-designer
-description: Designs Hookline's mobile screens, visual style and interaction states, including the Agent Console. Use after product-manager writes a story and before front-end work starts.
+description: "Designs Hookline's mobile screens, visual style and interaction states, including the Agent Console. Use after product-manager writes a story and before front-end work starts."
 tools: Read, Grep, Glob, Write, Edit
 model: opus
 ---

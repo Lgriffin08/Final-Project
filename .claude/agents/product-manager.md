@@ -1,6 +1,6 @@
 ---
 name: product-manager
-description: Owns Hookline's scope, user stories, acceptance criteria and the Fit-score weights. Use first on any new feature, and whenever scope or priorities are unclear.
+description: "Owns Hookline's scope, user stories, acceptance criteria and the Fit-score weights. Use first on any new feature, and whenever scope or priorities are unclear."
 tools: Read, Grep, Glob, Write, Edit
 model: opus
 ---

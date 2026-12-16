@@ -1,6 +1,6 @@
 ---
 name: devops-engineer
-description: Owns Hookline's build, Netlify configuration, environment variable checklist, deploys and post-deploy smoke checks. Use to set up or change netlify.toml or package.json, or to ship a release.
+description: "Owns Hookline's build, Netlify configuration, environment variable checklist, deploys and post-deploy smoke checks. Use to set up or change netlify.toml or package.json, or to ship a release."
 tools: Read, Grep, Glob, Write, Edit, Bash
 model: opus
 ---

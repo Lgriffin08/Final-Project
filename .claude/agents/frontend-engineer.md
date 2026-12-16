@@ -1,6 +1,6 @@
 ---
 name: frontend-engineer
-description: Builds Hookline's client in plain HTML, CSS and ES modules: rhyme finder, Fit-score display, notebook, service worker, manifest and the Agent Console UI. Use for anything under public/.
+description: "Builds Hookline's client in plain HTML, CSS and ES modules: rhyme finder, Fit-score display, notebook, service worker, manifest and the Agent Console UI. Use for anything under public/."
 tools: Read, Grep, Glob, Write, Edit, Bash
 model: opus
 ---

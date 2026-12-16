@@ -15,6 +15,8 @@ that will build the app. Read this index first, then the doc for your area.
 | 02 | [PWA installability](02-pwa-installability.md) | Manifest, iPhone vs Android install behaviour, the service-worker caching plan, when Capacitor would be needed | Front-end, Designer, QA |
 | 03 | [Architecture](03-architecture.md) | Static site plus Netlify Functions, repo layout, Netlify limits (60 s / 15 min), Blobs, env vars, rate limits | Back-end, DevOps |
 | 04 | [Agent Console and security](04-agent-console-and-security.md) | Agent listing, Claude API usage, propose → approve → GitHub commit → redeploy, password gate, fine-grained token, path allow-list, long jobs | Back-end, Security, Front-end |
+| — | [Decisions log](decisions.md) | The lead's decisions (D1–D7) and what follows from them, including what the Netlify Free plan means | Everyone |
+| — | [Expert roster](expert-roster.md) | The 11 roles, their skills and who shares them | orchestrator, meta-agent |
 | 05 | [Testing and accessibility](05-testing-and-accessibility.md) | Test pyramid, Playwright + axe, real-device checks, WCAG 2.2 AA requirements, definition of done | QA, Front-end, Designer |
 
 ## Key decisions
@@ -46,7 +48,7 @@ that will build the app. Read this index first, then the doc for your area.
       date, every request needs one (100k requests a day per key). Use the
       [feedback form](https://www.onelook.com/?c=about&sel=api#feedback).
 - [ ] Create a **Claude API key** and set `ANTHROPIC_API_KEY` in Netlify
-      (Site settings → Environment variables, Functions scope).
+      (Site settings → Environment variables; the Free plan has no scopes, see D5).
 - [ ] Create a **fine-grained GitHub token**: only `lgriffin08/final-project`,
       Contents read/write, with an expiration. Set it as `GITHUB_TOKEN`.
 - [ ] Choose a console password and set `CONSOLE_PASSWORD_HASH` and
@@ -54,7 +56,11 @@ that will build the app. Read this index first, then the doc for your area.
 - [ ] Connect this GitHub repo to a Netlify site (continuous deployment from
       `main`).
 - [ ] Optional: protect the `main` branch on GitHub (block force-pushes).
-- [ ] Confirm the Netlify plan includes code-based rate limiting (doc 03).
+      Approve still works, because it fast-forwards `main` and never force-pushes.
+- [x] ~~Choose the Netlify plan~~ → **Free** for now (D5). After the first
+      deploy, check that the code-based rate limits took effect.
+- [x] ~~Commit flow~~ → Approve commits **straight to `main`** (D4).
+- [x] ~~GitHub credential type~~ → **fine-grained personal access token** (D6).
 
 ## Freshness
 

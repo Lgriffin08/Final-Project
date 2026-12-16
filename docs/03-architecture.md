@@ -25,7 +25,7 @@ blog posts quote 10 s and 26 s, which are out of date.
 | Memory | 1024 MB default, 1024–4096 configurable | Yes |
 | Blobs object size / key / metadata | 5 GB / 600 bytes / 2 KB | — |
 | Blobs consistency | **Eventual** by default (updates propagate within 60 s). `consistency: "strong"` per store or per read | Yes |
-| Env vars in `netlify.toml` | **Not available to functions.** Set them in the UI, CLI or API with the Functions scope | — |
+| Env vars in `netlify.toml` | **Not available to functions.** Set them in the UI, CLI or API (no scopes on the Free plan, see D5) | — |
 | Env var changes | Apply only to **new deploys** | — |
 
 ## Repository layout
@@ -134,9 +134,10 @@ export const config: Config = {
 ```
 
 (`windowSize` is in seconds, maximum 180. `action: "rewrite"` can send
-excess traffic to a page instead of a `429`.) **Check that the site's plan
-includes code-based rate limiting.** If it doesn't, add an app-level
-fallback in `_shared/ratelimit.ts`: a per-session counter in a Blobs store
+excess traffic to a page instead of a `429`.) The project stays on the
+**Netlify Free plan** (decision D5). Netlify's docs say rate limiting
+applies to all plans, so use code-based rules and confirm after the first
+deploy that they took effect. Also add an app-level fallback in `_shared/ratelimit.ts`: a per-session counter in a Blobs store
 with strong consistency. It's approximate, because Blobs is last-write-wins,
 but a fine backstop. Add a **daily spend cap**: count Claude API calls per
 day in Blobs and refuse new chats past N.
@@ -145,7 +146,12 @@ Suggested limits: `/api/words` 120/min/IP, `/api/auth/login` 5/min/IP plus
 lockout, `/api/agents/chat` 20/min, `/api/jobs` 5/hour,
 `/api/proposals/*/approve` 10/hour.
 
-## Environment variables (set in the Netlify UI with the Functions scope, never in code or `netlify.toml`)
+## Environment variables (set in the Netlify UI, never in code or `netlify.toml`)
+
+> **Free plan (D5):** variable scopes are a Pro-and-above feature, so on Free
+> every variable is visible to the build as well as to Functions. Build
+> scripts must never read or print secrets, and `scan:secrets` guards
+> `public/`. See [decisions.md](decisions.md).
 
 | Name | Used by | Notes |
 | --- | --- | --- |

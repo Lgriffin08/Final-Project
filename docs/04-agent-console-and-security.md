@@ -136,9 +136,9 @@ On **Approve**, `proposal-approve` does the following:
 
 **Reject** sets `status: "rejected"`. Nothing touches GitHub.
 
-Optional hardening: commit to a branch `agent/{id}` and open a PR, so
-Netlify makes a **Deploy Preview** first, then merge on a second click.
-That's safer, at the cost of more clicks.
+**Decision D4:** Approve commits **straight to `main`**. There's no agent
+branch or PR step ([decisions.md](decisions.md)). If a change turns out bad,
+roll back with Netlify's "publish previous deploy" or a revert commit.
 
 ## 5. Security design
 
@@ -160,8 +160,8 @@ That's safer, at the cost of more clicks.
 
 ### 5.2 GitHub token: least privilege
 
-Create a **fine-grained personal access token** (GitHub recommends these
-over classic tokens):
+Create a **fine-grained personal access token** (decision D6; GitHub
+recommends these over classic tokens):
 
 - **Repository access: Only select repositories → `lgriffin08/final-project`.**
 - **Repository permissions: Contents → Read and write.** That's the
@@ -171,7 +171,7 @@ over classic tokens):
   Administration, Secrets or anything else. Metadata: read is added
   automatically.
 - **Expiration: set one** (e.g. 90 days) and rotate it.
-- Store it only in the Netlify env var `GITHUB_TOKEN` (Functions scope). It
+- Store it only in the Netlify env var `GITHUB_TOKEN` (no scopes on the Free plan, so build scripts must never read it; see D5). It
   never reaches the browser, logs or Blobs.
 - Recommended: turn on **branch protection** for `main` so force-pushes and
   deletion are blocked even with the token.
