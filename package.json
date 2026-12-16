@@ -10,10 +10,22 @@
   "scripts": {
     "build:agents": "node scripts/build-agents.mjs",
     "test": "vitest run",
-    "test:e2e": "playwright test --trace off",
+    "test:e2e": "playwright test --trace off --pass-with-no-tests",
     "scan:secrets": "node scripts/scan-secrets.mjs",
     "build": "npm run build:agents && npm test && npm run scan:secrets",
     "serve": "node scripts/static-server.mjs",
     "hash-password": "node scripts/hash-password.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@netlify/functions": "^7.0.0",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@netlify/blobs": "^11.1.13"
   }
 }

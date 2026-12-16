@@ -15,8 +15,13 @@ that will build the app. Read this index first, then the doc for your area.
 | 02 | [PWA installability](02-pwa-installability.md) | Manifest, iPhone vs Android install behaviour, the service-worker caching plan, when Capacitor would be needed | Front-end, Designer, QA |
 | 03 | [Architecture](03-architecture.md) | Static site plus Netlify Functions, repo layout, Netlify limits (60 s / 15 min), Blobs, env vars, rate limits | Back-end, DevOps |
 | 04 | [Agent Console and security](04-agent-console-and-security.md) | Agent listing, Claude API usage, propose → approve → GitHub commit → redeploy, password gate, fine-grained token, path allow-list, long jobs | Back-end, Security, Front-end |
+| — | [API contract](api.md) | Exact contract for every `/api/*` endpoint: method, auth, request/response JSON, errors, rate limits, Blobs keys, limits | Console, Datamuse, QA, Security |
+| — | [ADRs](adr/) | Technical decisions that are costly to reverse (001 single commit, 002 Blobs consistency, 003 background jobs, 004 session cookie) | Engineers, Security |
 | — | [Decisions log](decisions.md) | The lead's decisions (D1–D7) and what follows from them, including what the Netlify Free plan means | Everyone |
 | — | [Expert roster](expert-roster.md) | The 11 roles, their skills and who shares them | orchestrator, meta-agent |
+| — | [Backlog](backlog.md) | Release 1 stories with Given/When/Then criteria, owners and the wave plan | Everyone, QA |
+| — | [Status](status.md) | In progress, done, blocked and lead-only tasks | Lead, orchestrator |
+| — | [Deploy](deploy.md) | Connecting Netlify, env vars on the Free plan, the console password hash, release steps, smoke checks, rollback | Lead, netlify-engineer |
 | 05 | [Testing and accessibility](05-testing-and-accessibility.md) | Test pyramid, Playwright + axe, real-device checks, WCAG 2.2 AA requirements, definition of done | QA, Front-end, Designer |
 
 ## Key decisions

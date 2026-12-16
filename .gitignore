@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Netlify local state and build output
+.netlify/
+.netlify-blobs/
+deno.lock
+
+# Generated at build time by scripts/build-agents.mjs
+public/agents.json
+
+# Test artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+
+# Secrets and local env (never commit; set secrets in the Netlify UI)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

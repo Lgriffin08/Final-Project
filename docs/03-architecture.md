@@ -44,17 +44,22 @@ blog posts quote 10 s and 26 s, which are out of date.
 │       ├── lib/fit.js          # pure Fit-score function (doc 01)
 │       ├── lib/datamuse.js     # calls /api/words, never datamuse directly
 │       └── console/…
-├── netlify/functions/          # server code. NEVER in the agent allow-list
+├── netlify/functions/          # server code. NEVER in the agent allow-list. Contract: docs/api.md
 │   ├── words.mts               # GET  /api/words        Datamuse proxy + cache headers
 │   ├── auth-login.mts          # POST /api/auth/login   password → session cookie
 │   ├── auth-logout.mts         # POST /api/auth/logout
+│   ├── auth-session.mts        # GET  /api/auth/session is the cookie valid?
 │   ├── agents-list.mts         # GET  /api/agents       reads generated agents.json
 │   ├── agent-chat.mts          # POST /api/agents/chat  streaming chat (≤60 s)
-│   ├── agent-job.mts           # POST /api/jobs         background: code proposal (≤15 min)
+│   ├── jobs-start.mts          # POST /api/jobs         sync: validate, queue, start background (ADR 003)
+│   ├── agent-job-background.mts # POST /api/internal/jobs/run  background: code proposal (≤15 min)
 │   ├── job-status.mts          # GET  /api/jobs/:id     poll status/result from Blobs
+│   ├── job-cancel.mts          # POST /api/jobs/:id/cancel
+│   ├── proposal-get.mts        # GET  /api/proposals/:id  summary, files, diff, nonce
 │   ├── proposal-approve.mts    # POST /api/proposals/:id/approve → GitHub commit
 │   ├── proposal-reject.mts     # POST /api/proposals/:id/reject
-│   └── _shared/                # auth.ts, ratelimit.ts, allowlist.ts, github.ts, anthropic.ts
+│   ├── cleanup-scheduled.mts   # daily housekeeping of old Blobs records (optional in release 1)
+│   └── _shared/                # http, auth, stores, ratelimit, ids, jobs, allowlist, github, anthropic, agents (docs/api.md §9)
 ├── .claude/agents/*.md         # the synthetic team (name, model, personality)
 ├── scripts/build-agents.mjs    # build step: .claude/agents/*.md → public/agents.json
 ├── tests/ (unit + e2e)
@@ -106,9 +111,15 @@ check session cookie → look up the agent in the bundled `agents.json` →
 stream from the Claude Messages API back to the browser as
 Server-Sent Events or chunked text, within 60 s.
 
-**Code proposal (logged in, long):** `POST /api/jobs` with
-`config.background = true` returns `202` at once. Background functions
-return no body, so the job ID can't come back in the response. Instead,
+**Code proposal (logged in, long):** *Updated by [ADR 003](adr/003-background-jobs-sync-start-and-polling.md):*
+`POST /api/jobs` is a **synchronous** function that validates the request,
+applies the limits, writes a `queued` record and then starts the background
+function `POST /api/internal/jobs/run`. A background function always returns
+an empty `202`, so it couldn't report `401`, `409` or `429` itself. Exact
+contract: [api.md §6](api.md#6-jobs-and-proposals). The rest of this
+paragraph still applies.
+Background functions return no body, so the job ID can't come back in the
+background response. Instead,
 **the client generates a UUID**, sends it in the body, and the server checks
 its format and namespaces it under the session (`{sessionId}/{jobId}`) so one
 caller can't read another's job. The background function runs the agent's tool loop for up to 15 min and writes

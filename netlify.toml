@@ -1,0 +1,127 @@
+# Hookline: Netlify configuration (owner: netlify-engineer / Sol).
+# Security-header and CSP changes need the security-engineer's review.
+#
+# NEVER put secrets here. Env vars set in this file are not visible to
+# Functions anyway; set them in the Netlify UI (see docs/deploy.md).
+
+[build]
+  # Generates public/agents.json, runs unit + function tests, then scans
+  # public/ for token patterns. Any failure stops the deploy.
+  command = "npm run build"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # The build never needs browsers (e2e runs locally / on demand).
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  # agents.json is generated into public/ by the build; functions that read
+  # it (agents-list, agent-chat, agent-job) get a copy bundled alongside.
+  included_files = ["public/agents.json"]
+
+# ---------------------------------------------------------------------------
+# Routing. No /api/* redirects are needed: each function declares its own
+# `config.path` (/api/words, /api/auth/login, /api/jobs/:id, ...), and Netlify
+# routes those paths to the function. Unknown /api/* paths 404 because no
+# static file exists there. Do NOT add an /api/* -> SPA rewrite: it would
+# turn API errors into HTML 200s and break the client and the SW.
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Security headers (doc 03, app-security skill). No inline scripts or styles.
+# connect-src 'self' works because the browser only ever calls same-origin
+# /api/*; Datamuse, Anthropic and GitHub are reached by Functions only.
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+
+# ---------------------------------------------------------------------------
+# Cache headers
+# ---------------------------------------------------------------------------
+
+# Service worker: always revalidate so updates reach users.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Service-Worker-Allowed = "/"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+    Cache-Control = "no-cache"
+
+# HTML: revalidate on every load (the SW handles offline).
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Generated agent metadata changes with every Approve deploy.
+[[headers]]
+  for = "/agents.json"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Unhashed JS/CSS: short browser cache, revalidated; the SW versions the shell.
+[[headers]]
+  for = "/src/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/styles/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/icons/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# Console page: never cache, never index.
+[[headers]]
+  for = "/console.html"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"
+
+# Private API routes: never cached by the CDN or browser. The functions also
+# send Cache-Control: no-store themselves (caching-strategy skill).
+# /api/words sets its own public cache headers in words.mts.
+[[headers]]
+  for = "/api/auth/*"
+  [headers.values]
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/api/agents*"
+  [headers.values]
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/api/jobs*"
+  [headers.values]
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/api/proposals/*"
+  [headers.values]
+    Cache-Control = "no-store"
