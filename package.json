@@ -1,0 +1,19 @@
+{
+  "name": "hookline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hookline: a mobile-first rhyme finder PWA for songwriters, on Netlify.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:agents": "node scripts/build-agents.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test --trace off",
+    "scan:secrets": "node scripts/scan-secrets.mjs",
+    "build": "npm run build:agents && npm test && npm run scan:secrets",
+    "serve": "node scripts/static-server.mjs",
+    "hash-password": "node scripts/hash-password.mjs"
+  }
+}
