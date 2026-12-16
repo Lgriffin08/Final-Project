@@ -1,6 +1,11 @@
 # ADR 004: Stateless, HMAC-signed session cookie for the Agent Console
 
-- Status: accepted
+> **Superseded by [ADR 005](005-supabase-auth-replaces-console-password.md)** (2026-12-16).
+> Supabase Auth accounts with a bearer token and a per-request role check
+> replace the shared password and this cookie. Kept for history. Don't
+> implement it.
+
+- Status: superseded by 005
 - Date: 2026-12-16
 - Deciders: software-architect (Ada). Implements doc 04 §5.1. Rook should confirm the trade-off below.
 - Contract: [api.md §2.7 and §4](../api.md#27-session-cookie)
